@@ -7,6 +7,8 @@ export default {
   id: 'html-dasar',
   order: 1,
   track: 'html',
+  trackOrder: 1,
+  trackLabel: 'HTML 1',
   title: 'HTML Dasar (Bener-bener Dasar)',
   subtitle: 'Bikin halaman web pertama dari nol. Pelan-pelan aja, mulai dari judul, paragraf, sampai kartu nama mini.',
   badge: 'Nol Pengalaman',

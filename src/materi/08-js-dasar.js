@@ -27,12 +27,14 @@ export default {
   id: 'js-dasar',
   order: 8,
   track: 'js',
+  trackOrder: 1,
+  trackLabel: 'JS 1',
   title: 'JavaScript Dasar: Logika Kedai',
   subtitle: 'Bikin halaman kedai mini jadi hidup: simpan data menu di variabel, hitung subtotal, dan tentukan status pesanan.',
   badge: 'Logika JS',
   estimatedTime: '± 15 Menit',
   xpReward: 130,
-  tagLabel: 'BAB 08',
+  tagLabel: 'BAB 01',
   accentColor: '#3A6B5C',
   lessons: [
     {

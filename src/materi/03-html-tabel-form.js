@@ -7,6 +7,8 @@ export default {
   id: 'html-tabel-form',
   order: 3,
   track: 'html',
+  trackOrder: 3,
+  trackLabel: 'HTML 3',
   title: 'HTML Tabel & Form Santai',
   subtitle: 'Susun daftar harga menu pakai tabel rapi, lalu bikin kotak pesan sederhana buat pengunjung warung.',
   badge: 'Pemula Santai',

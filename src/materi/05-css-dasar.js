@@ -17,12 +17,14 @@ export default {
   id: 'css-dasar',
   order: 5,
   track: 'css',
+  trackOrder: 1,
+  trackLabel: 'CSS 1',
   title: 'CSS Dasar & Penghubung Selektor',
   subtitle: 'Sambungkan HTML ke aturan CSS: atur warna, tipografi, posisi teks, hingga kartu catatan bertoken variabel.',
   badge: 'Fondasi Gaya',
   estimatedTime: '± 15 Menit',
   xpReward: 110,
-  tagLabel: 'BAB 05',
+  tagLabel: 'BAB 01',
   accentColor: '#3A6B5C',
   lessons: [
     {

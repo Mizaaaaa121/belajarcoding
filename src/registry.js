@@ -24,10 +24,15 @@ const materiList = Object.entries(materiModules)
       inferredTrack = 'css';
     }
 
+    const resolvedOrder = typeof data.order === 'number' ? data.order : 999;
+    const resolvedTrack = data.track || inferredTrack;
+
     return {
       ...data,
-      order: typeof data.order === 'number' ? data.order : 999,
-      track: data.track || inferredTrack,
+      order: resolvedOrder,
+      track: resolvedTrack,
+      trackOrder: typeof data.trackOrder === 'number' ? data.trackOrder : resolvedOrder,
+      trackLabel: data.trackLabel || data.tagLabel || `${resolvedTrack.toUpperCase()} ${resolvedOrder}`,
       _sourceFile: filePath,
     };
   })

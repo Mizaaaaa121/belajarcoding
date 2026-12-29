@@ -21,6 +21,8 @@ export default {
   id: 'proyek-mini-html-css',
   order: 7,
   track: 'html-css',
+  trackOrder: 5,
+  trackLabel: 'HTML + CSS',
   title: 'Proyek Mini: Katalog & Catatan Kedai',
   subtitle: 'Gabungkan semua fondasi HTML & CSS dari Bab 01–06 menjadi satu halaman kedai mini yang utuh.',
   badge: 'Proyek Mini',

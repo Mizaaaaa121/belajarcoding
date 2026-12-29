@@ -58,13 +58,14 @@ function renderMateriCard(materi, progress, index) {
     ctaText = 'Baca Ulang →';
   }
 
-  const tagLabel = escapeHtml(materi.tagLabel || `BAB 0${materi.order}`);
+  const tagLabel = escapeHtml(materi.trackLabel || materi.tagLabel || `BAB 0${materi.order}`);
   const accent = materi.accentColor || '#3A6B5C';
 
   return `
     <article
       data-materi-id="${escapeHtml(materi.id)}"
       data-track="${escapeHtml(materi.track || 'html')}"
+      data-track-order="${Number(materi.trackOrder ?? materi.order ?? 999)}"
       role="button"
       tabindex="0"
       style="--stagger-index: ${index};"
@@ -460,24 +461,35 @@ export function bindLandingEvents(container, { onSelectMateri, onOpenPengenalan 
       b.classList.toggle('text-ink', !isActive);
     });
 
-    let visibleIdx = 0;
+    const matchedCards = [];
     materiCards.forEach((card) => {
       const cardTrack = card.dataset.track || 'html';
       const match = cardTrack === selected || cardTrack === 'html-css';
       card.classList.toggle('hidden', !match);
       if (match) {
-        card.classList.remove('md:col-span-7', 'md:col-span-5');
-        card.classList.add(visibleIdx % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5');
-        card.style.setProperty('--stagger-index', String(visibleIdx++));
-        if (animate) {
-          card.classList.remove('stagger-item');
-          void card.offsetWidth;
-          card.classList.add('stagger-item');
-        }
+        matchedCards.push(card);
+      }
+    });
+
+    matchedCards.sort(
+      (a, b) => Number(a.dataset.trackOrder || 999) - Number(b.dataset.trackOrder || 999)
+    );
+
+    let visibleIdx = 0;
+    matchedCards.forEach((card) => {
+      card.style.order = String(visibleIdx);
+      card.classList.remove('md:col-span-7', 'md:col-span-5');
+      card.classList.add(visibleIdx % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5');
+      card.style.setProperty('--stagger-index', String(visibleIdx++));
+      if (animate) {
+        card.classList.remove('stagger-item');
+        void card.offsetWidth;
+        card.classList.add('stagger-item');
       }
     });
 
     if (placeholderCard) {
+      placeholderCard.style.order = String(visibleIdx);
       placeholderCard.classList.remove('md:col-span-12', 'md:col-span-5');
       placeholderCard.classList.add(visibleIdx % 2 === 0 ? 'md:col-span-12' : 'md:col-span-5');
       placeholderCard.style.setProperty('--stagger-index', String(visibleIdx));

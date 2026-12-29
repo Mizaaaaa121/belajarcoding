@@ -438,7 +438,7 @@ export function bindPlaygroundEvents(
         nextBtn.classList.remove('hidden');
       }
 
-      onProgressUpdated();
+      onProgressUpdated({ materiJustCompleted, materi });
     } else {
       feedback.classList.add('bg-terracotta-soft', 'text-ink');
       feedback.textContent = `Belum pas: ${result.message}`;

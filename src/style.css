@@ -99,17 +99,22 @@ body.theme-clay .tactile-btn:active {
 .tactile-btn {
   border: 1.5px solid #1E1E1C;
   box-shadow: 3px 3px 0px #1E1E1C;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .tactile-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #1E1E1C;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px #1E1E1C;
 }
 
 .tactile-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #1E1E1C;
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px #1E1E1C;
+  transition-duration: 0.08s;
 }
 
 /* Garis stabilo lembut di bawah kata kunci */
@@ -191,6 +196,125 @@ body.theme-clay .stagger-item {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* Scoping ketat halaman Macam-Macam UI Style */
+#ui-styles-view[data-ui-style="tactile-indie"] .ui-style-stage,
+#ui-styles-view[data-ui-style="tactile-indie"] .ui-style-card {
+  border: 1.5px solid #1E1E1C;
+  box-shadow: 4px 4px 0px #1E1E1C;
+  border-radius: 8px;
+}
+
+#ui-styles-view[data-ui-style="claymorphism"] {
+  background-color: #F3EFE6;
+}
+#ui-styles-view[data-ui-style="claymorphism"] .ui-style-stage,
+#ui-styles-view[data-ui-style="claymorphism"] .ui-style-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
+  box-shadow:
+    8px 8px 18px rgba(78, 70, 60, 0.16),
+    inset -4px -4px 10px rgba(78, 70, 60, 0.1),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.85);
+}
+
+#ui-styles-view[data-ui-style="flat-minimal"] .ui-style-stage,
+#ui-styles-view[data-ui-style="flat-minimal"] .ui-style-card {
+  border: 1px solid #D6D2C8;
+  box-shadow: none;
+  border-radius: 6px;
+}
+
+#ui-styles-view[data-ui-style="glassmorphism"] {
+  background: linear-gradient(135deg, #E3EDE9 0%, #F3EFE6 50%, #FCECE5 100%);
+}
+#ui-styles-view[data-ui-style="glassmorphism"] .ui-style-stage,
+#ui-styles-view[data-ui-style="glassmorphism"] .ui-style-card {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(30, 30, 28, 0.08);
+}
+
+#ui-styles-view[data-ui-style="neubrutalism"] {
+  background-color: #FDF5D7;
+}
+#ui-styles-view[data-ui-style="neubrutalism"] .ui-style-stage,
+#ui-styles-view[data-ui-style="neubrutalism"] .ui-style-card {
+  border: 2.5px solid #1E1E1C;
+  box-shadow: 6px 6px 0px #1E1E1C;
+  border-radius: 0px;
+}
+
+#ui-styles-view[data-ui-style="bento-grid"] {
+  background-color: #F3EFE6;
+}
+#ui-styles-view[data-ui-style="bento-grid"] .ui-style-stage,
+#ui-styles-view[data-ui-style="bento-grid"] .ui-style-card {
+  border: 1.5px solid #1E1E1C;
+  border-radius: 18px;
+  box-shadow: 0 2px 0 #1E1E1C;
+}
+
+#ui-styles-view .ui-code-toggle {
+  width: 34px;
+  height: 34px;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#ui-styles-view .ui-code-toggle:hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+#ui-styles-view .ui-code-toggle:active {
+  transform: scale(0.92);
+  transition-duration: 0.08s;
+}
+
+#ui-styles-view .ui-code-panel {
+  animation: stagger-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ui-styles-view .ui-code-toggle,
+  #ui-styles-view .ui-code-panel {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Maskot pixel art navbar (scoped, tanpa selector global) */
+.bsn-mascot-pixel {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Dialog NPC Kibo saat selesai 1 bab */
+#bsn-npc-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  animation: sheet-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bsn-npc-toast,
+  #bsn-tutorial-spotlight {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Spotlight tutorial pengunjung baru */
+#bsn-tutorial-spotlight {
+  box-shadow: 0 0 0 9999px rgba(30, 30, 28, 0.68);
 }
 
 /* Custom scrollbar */

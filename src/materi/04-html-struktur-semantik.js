@@ -7,6 +7,8 @@ export default {
   id: 'html-struktur-semantik',
   order: 4,
   track: 'html',
+  trackOrder: 4,
+  trackLabel: 'HTML 4',
   title: 'HTML Struktur & Semantik',
   subtitle: 'Merapikan kerangka halaman warung kopi biar nggak cuma tumpukan <div>, tapi punya bagian yang jelas.',
   badge: 'Penutup Dasar',

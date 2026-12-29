@@ -18,12 +18,14 @@ export default {
   id: 'css-layout-dasar',
   order: 6,
   track: 'css',
+  trackOrder: 2,
+  trackLabel: 'CSS 2',
   title: 'CSS Layout Dasar: Flexbox & Grid',
   subtitle: 'Susun baris menu pakai Flexbox dan rak kartu pakai CSS Grid biar tata letak halaman rapi di berbagai layar.',
   badge: 'Tata Letak',
   estimatedTime: '± 15 Menit',
   xpReward: 120,
-  tagLabel: 'BAB 06',
+  tagLabel: 'BAB 02',
   accentColor: '#D96B43',
   lessons: [
     {

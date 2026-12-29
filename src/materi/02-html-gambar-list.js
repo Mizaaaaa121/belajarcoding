@@ -10,6 +10,8 @@ export default {
   id: 'html-gambar-list',
   order: 2,
   track: 'html',
+  trackOrder: 2,
+  trackLabel: 'HTML 2',
   title: 'HTML Gambar & Daftar',
   subtitle: 'Bikin daftar belanja, langkah seduh kopi yang urut, sampai pasang gambar menu yang ramah pembaca.',
   badge: 'Pemula Santai',
