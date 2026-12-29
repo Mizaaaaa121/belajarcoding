@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAF7F2;
+  --color-paper-warm: #F3EFE6;
+  --color-ink: #1E1E1C;
+  --color-ink-muted: #5C5B57;
+  --color-sage: #3A6B5C;
+  --color-sage-soft: #E3EDE9;
+  --color-terracotta: #D96B43;
+  --color-terracotta-soft: #FCECE5;
+  --color-highlighter: #F2C94C;
+  --color-highlighter-soft: #FDF5D7;
+}
+
+/* Tema Claymorphism krem kalem khusus saat berada di halaman Pengenalan Kode */
+body.theme-clay {
+  --color-paper: #F3EFE6;
+  --color-paper-warm: #E8E2D5;
+  --color-sage: #4E5D52;
+  --color-sage-soft: #E3E8E2;
+  --color-terracotta: #7D6252;
+  --color-terracotta-soft: #EBE3DC;
+  --color-highlighter-soft: #F3ECD4;
+  background-image: none;
+}
+
+body.theme-clay .tactile-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 18px rgba(78, 70, 60, 0.16),
+    inset -4px -4px 10px rgba(78, 70, 60, 0.1),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.85);
+}
+
+body.theme-clay .tactile-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  border-radius: 14px;
+  box-shadow:
+    5px 5px 12px rgba(78, 70, 60, 0.18),
+    inset -3px -3px 6px rgba(78, 70, 60, 0.12),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+body.theme-clay .tactile-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    7px 7px 16px rgba(78, 70, 60, 0.22),
+    inset -3px -3px 6px rgba(78, 70, 60, 0.12),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.85);
+}
+
+body.theme-clay .tactile-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    2px 2px 6px rgba(78, 70, 60, 0.16),
+    inset 3px 3px 8px rgba(78, 70, 60, 0.18),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.65);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: radial-gradient(#1E1E1C14 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Tactile Indie UI: border solid + hard offset shadow */
+.tactile-card {
+  border: 1.5px solid #1E1E1C;
+  box-shadow: 4px 4px 0px #1E1E1C;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tactile-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #1E1E1C;
+}
+
+.tactile-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #1E1E1C;
+}
+
+.tactile-btn {
+  border: 1.5px solid #1E1E1C;
+  box-shadow: 3px 3px 0px #1E1E1C;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.tactile-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1E1E1C;
+}
+
+.tactile-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1E1E1C;
+}
+
+/* Garis stabilo lembut di bawah kata kunci */
+.stabilo-underline {
+  background: linear-gradient(180deg, transparent 58%, #F2C94C 58%, #F2C94C 92%, transparent 92%);
+  padding: 0 3px;
+}
+
+/* Animasi slide ringan saat berpindah view */
+@keyframes sheet-up {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sheet-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-down {
+  animation: sheet-down 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animasi stagger kartu (dibatasi maks 6 langkah agar tetap responsif) */
+@keyframes stagger-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes clay-stagger-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stagger-item {
+  animation: stagger-enter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(min(var(--stagger-index, 0), 6) * 55ms);
+}
+
+body.theme-clay .stagger-item {
+  animation: clay-stagger-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(min(var(--stagger-index, 0), 6) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-item,
+  body.theme-clay .stagger-item,
+  .animate-sheet-up,
+  .animate-sheet-down {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8C3B8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E988C;
+}
